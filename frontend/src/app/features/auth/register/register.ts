@@ -2,10 +2,11 @@ import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
+import { LocalisationInput } from '../../../shared/localisation-input/localisation-input';
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, LocalisationInput],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
@@ -18,7 +19,6 @@ export class Register {
   role = '';
   telephone = '';
   localisation = '';
-  adresse = '';
   loading = false;
   errorMessage = '';
 
@@ -41,7 +41,6 @@ export class Register {
       role: this.role,
       telephone: this.telephone || undefined,
       localisation: this.localisation || undefined,
-      adresse: this.adresse || undefined,
     }).subscribe({
       next: () => {
         this.loading = false;
