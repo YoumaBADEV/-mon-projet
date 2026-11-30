@@ -2,10 +2,11 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProduitService, Produit } from '../../../core/services/produit';
 import { CategorieService, Categorie } from '../../../core/services/categorie';
+import { LocalisationInput } from '../../../shared/localisation-input/localisation-input';
 
 @Component({
   selector: 'app-mes-recoltes',
-  imports: [FormsModule],
+  imports: [FormsModule, LocalisationInput],
   templateUrl: './mes-recoltes.html',
   styleUrl: './mes-recoltes.css',
 })
